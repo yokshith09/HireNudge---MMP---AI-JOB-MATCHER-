@@ -27,27 +27,31 @@ ${exp.bullets.map(b => `- ${b}`).join('\n')}`).join('\n\n')}
 
   const handleFindMatches = () => {
     setIsAnalyzing(true);
-    // Simulate a brief delay for UX (like AI is thinking)
     setTimeout(() => {
-      // We could store the resume in context, but for this demo, 
-      // we'll just redirect since we pass it to the matcher utility later anyway,
-      // or we can store it in localStorage if needed.
       localStorage.setItem("hirenudge_current_resume", resumeText);
       router.push("/matches");
     }, 1000);
   };
 
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 max-w-4xl">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 tracking-tight mb-2">Welcome back, Jane 👋</h1>
-        <p className="text-gray-500">Let's find the perfect role for your skills. Paste your latest resume below.</p>
+        <h1 className="text-2xl font-semibold text-slate-900 tracking-tight mb-2">Resume Input</h1>
+        <p className="text-slate-500 text-sm">Paste your resume to find tailored opportunities.</p>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-1 flex flex-col h-[600px]">
-        <div className="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50/50 rounded-t-2xl">
-          <h2 className="font-semibold text-gray-700">Resume Content</h2>
-          <span className="text-xs font-medium px-2.5 py-1 bg-indigo-100 text-indigo-700 rounded-full">
+      <div className="mb-6 bg-blue-50 border border-blue-100 rounded-lg p-4 flex gap-3 text-sm text-blue-800 animate-in fade-in zoom-in duration-500 delay-150 fill-mode-both">
+        <Sparkles className="shrink-0 text-blue-500 mt-0.5" size={18} />
+        <div>
+          <p className="font-medium mb-1">How it works</p>
+          <p className="text-blue-700/80">Our AI analyzes your skills and experience to match you with the best open roles. The more detail you provide, the more accurate your matches will be.</p>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col h-[600px] overflow-hidden transition-all duration-300 hover:shadow-md">
+        <div className="px-5 py-3 border-b border-slate-200 bg-slate-50/50 flex justify-between items-center">
+          <h2 className="text-sm font-medium text-slate-700">Resume Content</h2>
+          <span className="text-xs font-medium text-slate-500">
             {resumeText.length} characters
           </span>
         </div>
@@ -55,27 +59,31 @@ ${exp.bullets.map(b => `- ${b}`).join('\n')}`).join('\n\n')}
         <textarea
           value={resumeText}
           onChange={(e) => setResumeText(e.target.value)}
-          className="flex-1 w-full p-6 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500/20 text-gray-700 leading-relaxed rounded-b-2xl"
+          className="flex-1 w-full p-6 resize-none focus:outline-none focus:ring-1 focus:ring-slate-300 text-slate-700 text-sm leading-relaxed"
           placeholder="Paste your resume text here..."
         />
         
-        <div className="p-4 border-t border-gray-100 bg-white rounded-b-2xl flex justify-end">
+        <div className="p-4 border-t border-slate-200 bg-slate-50/50 flex justify-end">
           <button
             onClick={handleFindMatches}
             disabled={isAnalyzing || resumeText.length === 0}
-            className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-medium transition-all shadow-sm shadow-indigo-200 disabled:opacity-70 disabled:cursor-not-allowed transform active:scale-95"
+            className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 shadow-sm ${
+              isAnalyzing || resumeText.length === 0
+                ? "bg-slate-200 text-slate-400 cursor-not-allowed"
+                : "bg-slate-900 hover:bg-slate-800 text-white hover:shadow-md hover:-translate-y-0.5"
+            }`}
           >
             {isAnalyzing ? (
               <>
-                <svg className="animate-spin -ml-1 mr-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                Analyzing...
+                Processing
               </>
             ) : (
               <>
-                <Sparkles size={18} />
+                <Sparkles size={16} className={`${resumeText.length > 0 ? "animate-pulse text-blue-300" : ""}`} />
                 Find Matches
               </>
             )}

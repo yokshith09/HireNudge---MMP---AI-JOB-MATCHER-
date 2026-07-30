@@ -18,7 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full">
-      <body className={`${inter.className} h-full antialiased bg-gray-50 text-gray-900`}>
+      <body suppressHydrationWarning className={`${inter.className} h-full antialiased bg-slate-50 text-slate-900`}>
         <TrackerProvider>
           <div className="flex min-h-screen">
             <Sidebar />

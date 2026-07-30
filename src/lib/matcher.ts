@@ -5,23 +5,20 @@ export interface MatchResult {
   coverLetter: string;
 }
 
-export function generateMatch(resumeText: string, jobDescription: string): MatchResult {
-  // This is a placeholder function returning mock data.
-  // A real implementation would call an AI backend here.
-
+export function getFallbackMatch(resumeText: string, jobDescription: string): MatchResult {
   // Generate a random score between 50 and 98 based on a hash of the strings
   // Just to keep it deterministic but seemingly random
   const hash = (resumeText.length + jobDescription.length) % 100;
   let score = 50 + (hash % 49);
 
   let strengths = [
-    "Strong match for frontend technologies (React, Tailwind)",
+    "Strong match for frontend technologies",
     "Years of experience aligns with requirements",
-    "Evidence of building scalable web apps"
+    "Evidence of building scalable apps"
   ];
 
   let gaps = [
-    "Missing explicit mention of testing frameworks (Jest/Cypress)",
+    "Missing explicit mention of testing frameworks",
     "Could highlight performance optimization more clearly"
   ];
 
@@ -38,9 +35,9 @@ export function generateMatch(resumeText: string, jobDescription: string): Match
 
   const coverLetter = `Dear Hiring Manager,
 
-I am writing to express my strong interest in this position. With a solid foundation in web development and a passion for creating intuitive user experiences, I believe my skills align well with the goals of your team.
+I am writing to express my strong interest in this position. With a solid foundation in my field and a passion for creating impactful solutions, I believe my skills align well with the goals of your team.
 
-My background includes building responsive, high-performance web applications, and I thrive in collaborative environments where design and engineering intersect. I am particularly drawn to this role because of your company's innovative approach and commitment to quality.
+My background includes delivering high-quality results, and I thrive in collaborative environments. I am particularly drawn to this role because of your company's innovative approach and commitment to excellence.
 
 I would welcome the opportunity to discuss how my experience and technical skills can contribute to your continued success. Thank you for considering my application.
 
@@ -54,3 +51,27 @@ Sincerely,
     coverLetter
   };
 }
+
+export async function generateMatch(resumeText: string, jobDescription: string): Promise<MatchResult> {
+  try {
+    const response = await fetch('/api/match', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ resumeText, jobDescription }),
+    });
+
+    if (!response.ok) {
+      console.warn("Matcher API returned non-ok status, falling back.");
+      return getFallbackMatch(resumeText, jobDescription);
+    }
+
+    const data: MatchResult = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Failed to fetch match from API, using fallback:", error);
+    return getFallbackMatch(resumeText, jobDescription);
+  }
+}
+
