@@ -1,0 +1,28 @@
+{
+  "name": "Jane Doe",
+  "summary": "Experienced Frontend Engineer with a passion for building intuitive, high-performance web applications. Skilled in React, TypeScript, and modern CSS frameworks. Adept at collaborating with cross-functional teams to deliver user-centric solutions.",
+  "skills": ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Redux", "Git", "Figma"],
+  "experience": [
+    {
+      "title": "Frontend Developer",
+      "company": "Web Solutions Ltd.",
+      "years": "2021 - Present",
+      "bullets": [
+        "Led the migration of a legacy SPA to Next.js, improving page load speeds by 40%.",
+        "Developed a suite of reusable UI components using React and Tailwind CSS, reducing development time for new features.",
+        "Collaborated closely with designers to ensure pixel-perfect implementation of Figma prototypes.",
+        "Mentored junior developers and conducted regular code reviews to maintain code quality."
+      ]
+    },
+    {
+      "title": "Junior Web Developer",
+      "company": "Digital Agency",
+      "years": "2019 - 2021",
+      "bullets": [
+        "Built responsive landing pages for various clients using HTML, CSS, and vanilla JavaScript.",
+        "Integrated third-party APIs to add dynamic functionalities to client websites.",
+        "Assisted in the optimization of website performance and SEO."
+      ]
+    }
+  ]
+}

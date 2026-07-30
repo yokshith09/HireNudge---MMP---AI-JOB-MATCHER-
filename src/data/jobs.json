@@ -1,0 +1,66 @@
+[
+  {
+    "id": "1",
+    "title": "Senior Frontend Engineer",
+    "company": "TechCorp",
+    "location": "San Francisco, CA (Hybrid)",
+    "postedDaysAgo": 2,
+    "description": "TechCorp is looking for a Senior Frontend Engineer to join our growing team. You will be responsible for building out our core product experiences using React, Next.js, and Tailwind CSS. The ideal candidate has 5+ years of experience in frontend development and a strong eye for design. You will work closely with our design and product teams to deliver high-quality, scalable web applications. Experience with state management (Redux, Zustand) and performance optimization is a must. We offer competitive compensation, comprehensive benefits, and a flexible work environment. Join us in shaping the future of our industry-leading platform!"
+  },
+  {
+    "id": "2",
+    "title": "Full Stack Developer",
+    "company": "Innovate LLC",
+    "location": "Remote",
+    "postedDaysAgo": 5,
+    "description": "Innovate LLC is seeking a talented Full Stack Developer to help build our next-generation SaaS application. In this role, you will work across the entire stack, from database design to frontend implementation. Our tech stack includes Node.js, Express, React, and PostgreSQL. We are looking for someone with at least 3 years of professional experience who can take ownership of features from conception to deployment. You should be comfortable writing clean, maintainable code and participating in code reviews. If you are a problem solver who thrives in a fast-paced startup environment, we'd love to hear from you."
+  },
+  {
+    "id": "3",
+    "title": "Product Designer",
+    "company": "Creative Solutions",
+    "location": "New York, NY",
+    "postedDaysAgo": 1,
+    "description": "Creative Solutions is looking for a Product Designer to elevate our user experience. You will be responsible for designing intuitive and visually appealing interfaces for our web and mobile applications. The ideal candidate has a strong portfolio showcasing their end-to-end design process, from user research and wireframing to high-fidelity prototyping. Proficiency in Figma and a deep understanding of user-centered design principles are required. You will collaborate closely with product managers and engineers to ensure your designs are implemented to perfection. We value creativity, empathy, and a passion for creating products that users love."
+  },
+  {
+    "id": "4",
+    "title": "Backend Software Engineer",
+    "company": "DataSystems Inc.",
+    "location": "Austin, TX",
+    "postedDaysAgo": 7,
+    "description": "DataSystems Inc. is hiring a Backend Software Engineer to scale our data processing infrastructure. You will design and develop robust APIs and microservices using Python and Go. The role involves optimizing database queries, implementing caching strategies, and ensuring the reliability of our systems under high load. Experience with cloud platforms (AWS or GCP) and containerization (Docker, Kubernetes) is highly desirable. We are looking for a proactive engineer who can identify performance bottlenecks and propose effective solutions. Join our team of dedicated professionals and help us build systems that handle millions of requests per day."
+  },
+  {
+    "id": "5",
+    "title": "React Native Developer",
+    "company": "Appify",
+    "location": "Remote",
+    "postedDaysAgo": 3,
+    "description": "Appify is searching for a React Native Developer to build feature-rich mobile applications for iOS and Android. You will work on expanding our flagship product, ensuring a seamless and responsive user experience across devices. The ideal candidate has a solid understanding of React Native core concepts, state management, and native modules. Experience with publishing apps to the App Store and Google Play is a plus. We value code quality and rely on automated testing to maintain our standards. If you are passionate about mobile development and enjoy working in a collaborative, remote-first environment, apply today."
+  },
+  {
+    "id": "6",
+    "title": "DevOps Engineer",
+    "company": "CloudScale",
+    "location": "Seattle, WA",
+    "postedDaysAgo": 4,
+    "description": "CloudScale is looking for a DevOps Engineer to streamline our deployment pipelines and manage our cloud infrastructure. You will be responsible for setting up CI/CD workflows, automating infrastructure provisioning using Terraform, and monitoring system health. A strong background in Linux administration, networking, and scripting (Bash, Python) is required. You will work closely with the development team to ensure smooth and secure releases. Experience with Kubernetes, Prometheus, and Grafana is highly valued. We are looking for someone who is passionate about infrastructure as code and site reliability."
+  },
+  {
+    "id": "7",
+    "title": "UI/UX Developer",
+    "company": "DesignTech",
+    "location": "Chicago, IL (Hybrid)",
+    "postedDaysAgo": 2,
+    "description": "DesignTech is seeking a UI/UX Developer who bridges the gap between design and engineering. You will translate complex Figma designs into pixel-perfect, accessible, and interactive web components using React and CSS-in-JS. The ideal candidate has a keen eye for aesthetics and a deep understanding of modern CSS techniques (Flexbox, Grid, Animations). You will advocate for best practices in accessibility (a11y) and ensure our applications are usable by everyone. We offer a creative and supportive environment where your ideas can thrive."
+  },
+  {
+    "id": "8",
+    "title": "Engineering Manager",
+    "company": "GrowthWorks",
+    "location": "Remote",
+    "postedDaysAgo": 10,
+    "description": "GrowthWorks is hiring an Engineering Manager to lead a team of talented software engineers. You will be responsible for the technical direction, project execution, and professional development of your team members. The ideal candidate has a strong background in software engineering and at least 2 years of management experience. You will collaborate with product and design leaders to define roadmaps and ensure timely delivery of features. We value servant leadership, clear communication, and a focus on building a healthy engineering culture. If you are passionate about empowering engineers and driving business impact, we want you on our team."
+  }
+]
