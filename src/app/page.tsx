@@ -58,7 +58,23 @@ ${exp.bullets.map(b => `- ${b}`).join('\n')}`).join('\n\n')}
 
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col h-[600px] overflow-hidden transition-all duration-300 hover:shadow-md">
         <div className="px-5 py-3 border-b border-slate-200 bg-slate-50/50 flex justify-between items-center">
-          <h2 className="text-sm font-medium text-slate-700">Resume Content</h2>
+          <div className="flex items-center gap-4">
+            <h2 className="text-sm font-medium text-slate-700">Resume Content</h2>
+            <div className="flex gap-3">
+              <button 
+                onClick={() => setResumeText("")} 
+                className="text-xs font-medium text-slate-500 hover:text-red-600 transition-colors"
+              >
+                Clear
+              </button>
+              <button 
+                onClick={() => setResumeText(defaultResumeText)} 
+                className="text-xs font-medium text-slate-500 hover:text-blue-600 transition-colors"
+              >
+                Load Demo
+              </button>
+            </div>
+          </div>
           <span className="text-xs font-medium text-slate-500">
             {resumeText.length} characters
           </span>
