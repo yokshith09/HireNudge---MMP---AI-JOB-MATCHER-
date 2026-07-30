@@ -62,16 +62,13 @@ ${exp.bullets.map(b => `- ${b}`).join('\n')}`).join('\n\n')}
             <h2 className="text-sm font-medium text-slate-700">Resume Content</h2>
             <div className="flex gap-3">
               <button 
-                onClick={() => setResumeText("")} 
+                onClick={() => {
+                  setResumeText("");
+                  localStorage.removeItem("hirenudge_current_resume");
+                }} 
                 className="text-xs font-medium text-slate-500 hover:text-red-600 transition-colors"
               >
                 Clear
-              </button>
-              <button 
-                onClick={() => setResumeText(defaultResumeText)} 
-                className="text-xs font-medium text-slate-500 hover:text-blue-600 transition-colors"
-              >
-                Load Demo
               </button>
             </div>
           </div>
