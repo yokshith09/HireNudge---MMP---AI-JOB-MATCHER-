@@ -55,8 +55,32 @@ export default function MatchesPage() {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-900"></div>
+      <div className="max-w-4xl animate-in fade-in duration-500">
+        <div className="mb-8">
+          <div className="h-8 bg-slate-200 rounded-md w-48 mb-3 animate-pulse"></div>
+          <div className="h-4 bg-slate-200 rounded-md w-72 animate-pulse"></div>
+        </div>
+        
+        <div className="mb-6 h-14 bg-slate-100 rounded-lg animate-pulse"></div>
+        
+        <div className="grid grid-cols-1 gap-4">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="bg-white p-5 rounded-xl border border-slate-100 shadow-sm relative overflow-hidden">
+              <div className="absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-gradient-to-r from-transparent via-white/60 to-transparent"></div>
+              <div className="flex justify-between items-center opacity-40">
+                <div className="space-y-3 w-full">
+                  <div className="h-5 bg-slate-200 rounded-md w-1/3"></div>
+                  <div className="flex gap-4">
+                    <div className="h-4 bg-slate-200 rounded-md w-24"></div>
+                    <div className="h-4 bg-slate-200 rounded-md w-24"></div>
+                    <div className="h-4 bg-slate-200 rounded-md w-24"></div>
+                  </div>
+                </div>
+                <div className="w-12 h-10 bg-slate-200 rounded-lg ml-8"></div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     );
   }

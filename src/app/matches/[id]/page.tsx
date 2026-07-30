@@ -110,9 +110,20 @@ export default function MatchDetailPage() {
             </div>
             
             {loading ? (
-              <div className="h-64 flex flex-col items-center justify-center bg-slate-50/50 rounded-lg border border-dashed border-slate-200">
-                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-slate-900 mb-4"></div>
-                <p className="text-slate-500 text-sm">Generating draft...</p>
+              <div className="h-80 p-5 bg-white border border-slate-100 rounded-lg shadow-sm relative overflow-hidden">
+                <div className="absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-gradient-to-r from-transparent via-slate-50/50 to-transparent"></div>
+                <div className="space-y-4 opacity-50">
+                  <div className="h-4 bg-slate-200 rounded w-1/4 animate-pulse"></div>
+                  <div className="space-y-2 mt-6">
+                    <div className="h-3 bg-slate-200 rounded w-full animate-pulse delay-75"></div>
+                    <div className="h-3 bg-slate-200 rounded w-full animate-pulse delay-100"></div>
+                    <div className="h-3 bg-slate-200 rounded w-5/6 animate-pulse delay-150"></div>
+                  </div>
+                  <div className="space-y-2 mt-6">
+                    <div className="h-3 bg-slate-200 rounded w-full animate-pulse delay-200"></div>
+                    <div className="h-3 bg-slate-200 rounded w-11/12 animate-pulse delay-300"></div>
+                  </div>
+                </div>
               </div>
             ) : (
               <textarea

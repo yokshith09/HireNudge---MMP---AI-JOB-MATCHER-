@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HireNudge Demo (MMP)
 
-## Getting Started
+This is a Minimum Marketable Product (MMP) build of [HireNudge](https://hirenudge.ai), developed as part of an AI Generalist take-home assignment.
 
-First, run the development server:
+## Project Scope
+This project deliberately focuses **only** on the core loop of the HireNudge application:
+1. **Resume Input**: Users upload/paste their resume.
+2. **AI Matching**: The system scores the resume against a database of open roles.
+3. **AI Cover Letter Draft**: Generates a tailored cover letter based on specific resume highlights and gaps.
+4. **Job Tracking**: Users can save/bookmark roles to their personal tracker.
 
+Per the assignment brief, this demo intentionally omits sign-in/auth, billing, and landing pages to focus entirely on demonstrating AI integration within the core product workflow. It runs on manufactured JSON data but integrates with a live LLM for the core matching logic.
+
+## Tech Stack
+- **Framework**: Next.js (App Router)
+- **Styling**: Tailwind CSS v4
+- **Icons**: Lucide React
+- **AI Integration**: Groq API (`llama-3.3-70b-versatile`)
+- **Data**: Local manufactured JSON (simulating a database)
+
+## Running Locally
+
+### 1. Install Dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
+### 2. Configure Environment Variables
+Create a `.env.local` file in the root directory and add your Groq API key:
+```env
+GROQ_API_KEY=gsk_your_api_key_here
+```
+
+### 3. Start the Development Server
+```bash
+npm run dev
+```
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes on the Data
+The jobs and sample resumes are hardcoded in `src/data/jobs.json` and `src/data/resume-sample.json` to create a deterministic, fast, and reliable environment for a live demo, satisfying the prompt's requirement for manufactured data.
