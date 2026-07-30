@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Sparkles } from "lucide-react";
 import resumeSample from "@/data/resume-sample.json";
@@ -24,6 +24,14 @@ ${exp.bullets.map(b => `- ${b}`).join('\n')}`).join('\n\n')}
 
   const [resumeText, setResumeText] = useState(defaultResumeText);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+
+  // Load saved resume on mount to avoid hydration mismatch
+  useEffect(() => {
+    const saved = localStorage.getItem("hirenudge_current_resume");
+    if (saved) {
+      setResumeText(saved);
+    }
+  }, []);
 
   const handleFindMatches = () => {
     setIsAnalyzing(true);

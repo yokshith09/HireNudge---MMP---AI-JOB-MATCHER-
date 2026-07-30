@@ -11,7 +11,6 @@ export function Sidebar() {
     { name: "Resume", href: "/", icon: FileText },
     { name: "Matches", href: "/matches", icon: Target },
     { name: "Tracker", href: "/tracker", icon: Briefcase },
-    { name: "Settings", href: "/settings", icon: Settings },
   ];
 
   return (
